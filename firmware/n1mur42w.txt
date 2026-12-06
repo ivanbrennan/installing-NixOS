@@ -1,0 +1,782 @@
+                                                                   Revision : 01
+--------------------------------------------------------------------------------
+Software name      BIOS Update CD
+                   (ISO image file for bootable CD)
+
+Support models     ThinkPad X1 Carbon (Type 20HQ, 20HR)
+                   ThinkPad X1 Carbon (Type 20K3, 20K4)
+
+Operating Systems  Microsoft Windows 10   64-bit
+                   Microsoft Windows 8.1  64-bit
+                   Microsoft Windows 7    32-bit, 64-bit
+
+                   Refer to marketing materials to find out what computer models
+                   support which Operating Systems.
+
+Version            1.57
+
+
+--------------------------------------------------------------------------------
+WHAT THIS PACKAGE DOES
+
+  This package provides the ISO image file of UEFI BIOS which is compatible with
+  CD/DVD/BD writing software to create the CD/DVD/BD for the UEFI BIOS update.
+  Hereafter the CD/DVD/BD for the UEFI BIOS update is called as "BIOS Update CD".
+
+  The BIOS Update CD can boot the computer disregarding the operating systems
+  and update the UEFI BIOS (including system program and Embedded Controller
+  program) stored in the ThinkPad computer to fix problems, add new functions,
+  or expand functions as noted below.
+
+  For that purpose, it is necessary to have the CD/DVD/BD writing software (with
+  CD/DVD/BD creation function from the ISO image file) prepared separately.
+
+  Also, the following type of CD-RW, CD-RW & DVD Combo, DVD, DVD Multi, BD or
+  other optical drives should be prepared. (Hereafter these drives are called as
+  "optical drive".)
+  - USB
+
+  This program is language independent and can be used with any language system.
+
+
+--------------------------------------------------------------------------------
+CHANGES IN THIS RELEASE
+  Version 1.57
+
+[Important updates]
+ - Enhancement to address security vulnerability, CVE-2017-5715
+ - Enhancement to address security vulnerability, CVE-2022-33894
+ - Enhancement to address security vulnerability, CVE-2022-34301, CVE-2022-34302, CVE-2022-34303
+
+[New functions or enhancements]
+ - Updated the Diagnostics module to version 04.27.000.
+
+[Problem fixes]
+ - Nothing
+
+
+--------------------------------------------------------------------------------
+DETERMINING WHICH VERSION IS INSTALLED
+
+  There are two ways to check the UEFI BIOS version and BIOS ID.
+
+
+ [Checking on Windows]
+
+  Windows 10/8.1:
+  1. Hold down the Windows logo key and press X to open a menu at the lower-left
+     area of the screen.
+
+  2. Select Control Panel from the menu.
+  3. Make sure "View by Category" is selected, and select System and Security,
+     select Administrative Tools, and then select System Information.
+     - or -
+  2. Select Run from the menu.
+  3. Type msinfo32, and press Enter.
+
+  4. On the System Information window, make sure System Summary is selected in
+     the left side of the window.
+  5. Locate the BIOS version/date line in the right side of the window.
+     "LENOVO BIOS ID (BIOS version), date" will be shown.
+
+  If you are prompted for an administrator password or confirmation, type your
+  password, or click Continue.
+
+  Windows 7:
+  1. Click Start, click All Programs or Programs, click Accessories, click
+     System Tools and then click System Information.
+     - or -
+     Click Start, type msinfo32 in the Start Search box and then click msinfo32
+     in the Programs list.
+  2. On the System Information window, make sure System Summary is selected in
+     the left side of the window.
+  3. Locate the BIOS version/date line in the right side of the window.
+     "LENOVO BIOS ID (BIOS version), date" will be shown.
+
+  If you are prompted for an administrator password or confirmation, type your
+  password, or click Continue.
+
+
+ [Checking on ThinkPad Setup]
+
+  Windows 10:
+  1. Turn on the computer to start Windows.
+  2. Hold down the Windows logo key.
+  3. Select Power from the menu.
+  4. Select Reboot to restart the computer.
+
+  Windows 8.1:
+  1. Turn on the computer to start Windows.
+  2. Hold down the Windows logo key and press C to open the Charm bar on the
+     screen.
+  3. Select Settings, then Power from the menu.
+  4. Select Reboot to restart the computer.
+
+  Windows 7:
+  1. Turn off the computer.
+  2. Turn on the computer.
+  3. Go to the step 5.
+
+  5. While the "To interrupt normal startup, press Enter" message is displayed
+     at the lower-left area or lower-center of the screen, press the F1 key.
+     The ThinkPad Setup menu will be displayed. If a password prompt appears,
+     type the correct password.
+  6. Locate the UEFI BIOS Version line and Embedded Controller Version line.
+     "UEFI BIOS version (BIOS ID)" will be shown on the UEFI BIOS Version line.
+  7. Turn off the computer.
+
+
+--------------------------------------------------------------------------------
+NOTES
+
+- If the UEFI BIOS has been rolled back to version 1.29 from higher version,
+  CPU microcode (MCU) is also rolled back to older version than the one addressed
+  for CVE-2017-5715.
+
+- If the UEFI BIOS has been updated to version 1.23 or higher, it is no longer
+  able to roll back to the version before 1.23 for security improvement.
+
+- If the UEFI BIOS has been updated to version 1.14 or higher, it is no longer
+  able to roll back to the version before 1.14 for security improvement.
+
+- Be aware that ThinkPad Dock have the latest Dock firmware by applying
+  the Dock firmware update tool available at the Lenovo site.
+
+- Be aware that the OS Optimized Defaults option in the Restart menu of ThinkPad
+  Setup should not be normally changed. Lenovo recommends to use the factory
+  default setting for it, as follows.
+
+                                                       OS Optimized Defaults
+  - For Windows 10/8.1 64-bit Preload models           [Enabled]
+  - For Windows 7                                      [Disabled]
+
+  To install Windows 7, the OS Optimized Defaults option should be [Disabled].
+
+  If the OS Optimized Defaults setting is changed, Setup Default by the F9 key
+  will not load the same default configuration, as follows. Furthermore, by the
+  condition of Operating System installation, the computer may not be booted due
+  to the setting change.
+
+  If your computer runs satisfactorily now, you have no need to change the OS
+  Optimized Defaults option. If you need to change the setting, consider well
+  the effect of the setting change.
+
+  Affected Setup menu items :
+  "OS Optimized Defaults" setting          [Disabled] case      [Enabled] case
+  - Security
+    - UEFI BIOS Update Option
+      - Secure RollBack Prevention         [Disabled]           [Enabled]
+    - Secure Boot
+      - Secure Boot                        [Disabled]           [Enabled]
+  - Startup
+    - UEFI/Legacy Boot                     [Both]               [UEFI Only]
+    - UEFI/Legacy Boot Priority            [UEFI First]         (Not shown)
+    - CSM Support                          [Yes]                [No]
+
+  By the OS to be newly installed, you need to change the OS Optimized Defaults
+  option, and load default configuration.
+
+  1. Enter the ThinkPad Setup menu by following steps in [Checking On ThinkPad
+     Setup] in the DETERMINING WHICH VERSION IS INSTALLED section.
+  2. Select Restart, then select OS Optimized Defaults and press Enter.
+  3. Select the following setting and press Enter.
+       [Enabled]   (for Windows 10/8.1 64-bit)
+       [Disabled]  (for Windows 7)
+  4. Press the F9 key to load default configuration.
+  5. Select Yes.
+  6. Press the F10 key to save default configuration and exit.
+  7. Select Yes.
+     The computer will be restarted automatically.
+
+  (Caution)
+  If both the Secure Boot option is Enabled and UEFI Secure Boot in the Main
+  menu of ThinkPad Setup is shown as Off, restoring Factory Keys is needed. Do
+  the following to restore Factory Keys.
+
+  1. Enter the ThinkPad Setup menu by following steps in [Checking On ThinkPad
+     Setup] in the DETERMINING WHICH VERSION IS INSTALLED section.
+  2. Select Security, then select Secure Boot.
+  3. Select Restore Factory Keys, and press Enter.
+  4. Select Yes to restore Factory keys.
+  5. Press the F10 key to save configuration and exit.
+  6. Select Yes.
+     The computer will be restarted automatically.
+
+- You should install the CD/DVD/BD writing software which supports CD/DVD/BD
+  creation function from the ISO image file to create the BIOS Update CD.
+
+- To boot the computer from the BIOS Update CD, you should have the following
+  type of optical drives.
+  - USB
+  Any types of other optical devices are not supported.
+
+- The contents of the BIOS Update CD can not be shown by Windows Explorer.
+
+
+--------------------------------------------------------------------------------
+CREATING THE BIOS UPDATE CD
+
+  This section assumes to use Internet Explorer and Windows Explorer.
+
+  Downloading file
+  1. Click once on the underlined file name. Once this is done, some pop-up
+     windows will appear.
+  2. Follow the instructions on the screen.
+  3. In the window to choose Run or Save, click Save.
+  4. Choose the folder you would like to download the file to and click Save.
+     A different window will appear and the download will begin and complete.
+     Once the download has completed, there may or may not be a message stating
+     that the download completed successfully.
+
+  Creating BIOS Update CD
+  5. Prepare a computer with an optical drive installed and a blank CD/DVD/BD
+     disc, and make sure the CD/DVD/BD writing software is installed into the
+     computer.
+  6. Locate the folder where the file was downloaded.
+  7. Locate the file ending in ".ISO" that was downloaded, then double-click it.
+     A writing software will open.
+  8. Follow the instructions on the screen to finish writing and complete
+     creating BIOS Update CD.
+
+  Finally delete the file saved in the step 4.
+
+
+--------------------------------------------------------------------------------
+BEFORE UPDATING THE UEFI BIOS
+
+  Boot capability with [Legacy Only] setting in the ThinkPad Setup is no longer
+  supported. To boot the BIOS Update CD for the BIOS update, the Legacy Only
+  setting should not be selected in the UEFI/Legacy Boot option of ThinkPad
+  Setup. Follow the instructions below to make sure the Legacy Only setting is
+  not selected.
+
+  1. Turn on computer.
+  2. While "To interrupt normal startup, press Enter" message is displayed at
+     lower-left area or lower-center of screen, press F1 key. ThinkPad Setup
+     menu will be displayed. If password prompt appears, type correct password.
+  3. Select Startup, then select UEFI/Legacy Boot.
+  4. Make sure [Legacy Only] is not selected.
+      If not selected, press Esc and then select Exit Discarding Changes to
+      restart the computer.
+      If selected, go to the step 5.
+  5. Select [Both] and press Enter.
+  6. Press the F10 key to save configuration and exit.
+  7. Select Yes.
+     The computer will be restarted automatically.
+
+  After the computer is restarted, insert the BIOS Update CD into the optical
+  drive, and then restart the computer for the BIOS update.
+
+  Note:
+  If the Legacy Only setting should be restored after the BIOS update, follow
+  the instructions above, where skip the step 4 and select [Legacy Only] in the
+  step 5.
+
+
+--------------------------------------------------------------------------------
+UPDATING THE UEFI BIOS
+
+Notes:
+- If the UEFI BIOS has been rolled back to version 1.29 from higher version,
+  CPU microcode (MCU) is also rolled back to older version than the one addressed
+  for CVE-2017-5715.
+- If the UEFI BIOS has been updated to version 1.23 or higher, it is no longer
+  able to roll back to the version before 1.23 for security improvement.
+- If the UEFI BIOS has been updated to version 1.14 or higher, it is no longer
+  able to roll back to the version before 1.14 for security improvement.
+- If your computer runs satisfactorily now, it may not be necessary to update
+  the UEFI BIOS. To determine if you should update the UEFI BIOS, refer to the
+  Version Information section.
+- You need an AC adapter, a charged battery pack and the following type of
+  optical drives.
+  - USB
+- Remove the Power-on password prior to updating the UEFI BIOS in the remote
+  deployment environments.
+
+
+Attention:
+  Do not turn off, suspend the computer or remove the BIOS UPDATE CD until
+  the update has been completed. IF YOU DO THAT WHILE THE UPDATE IS STILL
+  IN PROGRESS, THE SYSTEM BOARD MAY HAVE TO BE REPLACED.
+
+
+  1. Firmly connect the AC adapter to your ThinkPad computer.
+  2. Make sure it has an optical drive installed.
+
+ Windows 10:
+  3. Turn on the computer to start Windows.
+  4. Hold down the Windows logo key.
+  5. Select Power from the menu.
+  6. Select Reboot to restart the computer.
+
+ Windows 8.1:
+  3. Turn on the computer to start Windows.
+  4. Hold down the Windows logo key and press C to open the Charm bar on the
+     screen.
+  5. Select Settings, then Power from the menu.
+  6. Select Reboot to restart the computer.
+
+ Windows 7:
+  3. Turn off the computer.
+  4. Turn on the computer.
+  5. Go to the step 7.
+
+  7. While the "To interrupt normal startup, press Enter" message is displayed
+     at the lower-left area or lower-center of the screen, press the F12 key.
+     Boot Menu will be displayed. If a password prompt appears, type the correct
+     password.
+  8. Insert the BIOS Update CD into the optical drive.
+  9. Select USB CD to set up the boot drive.
+     Then, the computer will be rebooted from the BIOS Update CD.
+ 10. Select Read this first from the menu and carefully read the information.
+ 11. Press the Esc key to return to the menu.
+ 12. Select Update system program and follow the instructions on the screen.
+ 13. After the information panel appears, remove the BIOS Update CD from the
+     optical drive then press the Enter key to restart the computer.
+
+
+--------------------------------------------------------------------------------
+INITIALIZING UEFI BIOS
+
+  UEFI BIOS Initialization is suggested for some problems. To initialize the
+  UEFI BIOS settings:
+
+ Windows 10:
+  1. Turn on the computer to start Windows.
+  2. Hold down the Windows logo key.
+  3. Select Power from the menu.
+  4. Select Reboot to restart the computer.
+
+ Windows 8.1:
+  1. Turn on the computer to start Windows.
+  2. Hold down the Windows logo key and press C to open the Charm bar on the
+     screen.
+  3. Select Settings, then Power from the menu.
+  4. Select Reboot to restart the computer.
+
+ Windows 7:
+  1. Power off the computer.
+  2. Power on the computer.
+  3. Go to the step 5.
+
+  5. While the "To interrupt normal startup, press Enter" message is displayed
+     at the lower-left area or lower-center area of the screen, press the F1 key.
+     The ThinkPad Setup menu will be displayed. If a password prompt appears,
+     type the correct password.
+  6. Press the F9 key to load default configuration.
+  7. Select Yes.
+  8. Press the F10 key to save default configuration and exit.
+  9. Select Yes.
+ 10. Restart the computer.
+
+  Note:
+  After initialization you may need to reapply some settings that you had
+  changed previously.
+
+
+--------------------------------------------------------------------------------
+VERSION INFORMATION
+
+  The following versions of UEFI BIOS and ECP (Embedded Controller Program) have
+  been released to date.
+
+  Package      (ID)     UEFI BIOS (BIOS ID)  ECP (ECP ID)      Rev.  Issue Date
+  --------------------  -------------------  ---------------   ----  ----------
+  1.57      (N1MUR42W)  1.57 (N1MET72W)      1.22 (N1MHT33W)   01    2022/12/16
+  1.56      (N1MUR41W)  1.56 (N1MET71W)      1.22 (N1MHT33W)   01    2022/10/03
+  1.55      (N1MUR40W)  1.55 (N1MET70W)      1.22 (N1MHT33W)   01    2022/07/28
+  1.54      (N1MUR39W)  1.54 (N1MET69W)      1.22 (N1MHT33W)   01    2022/05/31
+  1.53      (N1MUR38W)  1.53 (N1MET68W)      1.22 (N1MHT33W)   01    2021/12/02
+  1.52      (N1MUR37W)  1.52 (N1MET67W)      1.22 (N1MHT33W)   01    2021/10/25
+  1.51      (N1MUR36W)  1.51 (N1MET66W)      1.22 (N1MHT33W)   01    2021/08/23
+  1.50      (N1MUR34W)  1.50 (N1MET65W)      1.20 (N1MHT31W)   01    2021/04/28
+  1.49      (N1MUR33W)  1.49 (N1MET64W)      1.20 (N1MHT31W)   01    2020/11/02
+  1.48      (N1MUR32W)  1.48 (N1MET63W)      1.20 (N1MHT31W)   01    2020/06/22
+  1.46      (N1MUR31W)  1.46 (N1MET61W)      1.20 (N1MHT31W)   01    2020/05/11
+  1.45      (N1MUR28W)  1.45 (N1MET60W)      1.20 (N1MHT31W)   01    2020/03/02
+  1.44      (N1MUR27W)  1.44 (N1MET59W)      1.20 (N1MHT31W)   01    2019/12/11
+  1.43      (N1MUR26W)  1.43 (N1MET58W)      1.20 (N1MHT31W)   01    2019/11/14
+  1.42      (N1MUR25W)  1.42 (N1MET57W)      1.19 (N1MHT30W)   01    2019/09/17
+  1.41      (N1MUR24W)  1.41 (N1MET56W)      1.19 (N1MHT30W)   01    2019/09/02
+  1.40      (N1MUR23W)  1.40 (N1MET55W)      1.19 (N1MHT30W)   01    2019/07/12
+  1.39      (N1MUR22W)  1.39 (N1MET54W)      1.19 (N1MHT30W)   01    2019/04/26
+  1.37      (N1MUR21W)  1.37 (N1MET52W)      1.19 (N1MHT30W)   01    2019/03/01
+  1.36      (N1MUR20W)  1.36 (N1MET51W)      1.19 (N1MHT30W)   01    2019/01/25
+  1.35      (N1MUR19W)  1.35 (N1MET50W)      1.19 (N1MHT30W)   01    2018/09/28
+  1.34      (N1MUR18W)  1.34 (N1MET49W)      1.19 (N1MHT30W)   01    2018/07/12
+  1.33      (N1MUR17W)  1.33 (N1MET48W)      1.19 (N1MHT30W)   01    2018/06/12
+  1.31      (N1MUR16W)  1.31 (N1MET46W)      1.19 (N1MHT30W)   01    2018/03/15
+  1.30      (N1MUR15W)  1.30 (N1MET45W)      1.18 (N1MHT29W)   01    2018/02/23
+  1.29      (N1MUR14W)  1.29 (N1MET44W)      1.18 (N1MHT29W)   01    2018/02/14
+  1.28      (N1MUR13W)  1.28 (N1MET43W)      1.18 (N1MHT29W)   01    2018/01/19
+  1.27      (N1MUR12W)  1.27 (N1MET42W)      1.18 (N1MHT29W)   01    2017/12/21
+  1.26      (N1MUR11W)  1.26 (N1MET41W)      1.17 (N1MHT28W)   01    2017/11/15
+  1.24      (N1MUR10W)  1.24 (N1MET39W)      1.17 (N1MHT28W)   01    2017/10/05
+  1.23      (N1MUR09W)  1.23 (N1MET38W)      1.16 (N1MHT27W)   01    2017/09/06
+  1.22      (N1MUR08W)  1.22 (N1MET37W)      1.15 (N1MHT26W)   01    2017/07/05
+  1.20      (N1MUR06W)  1.20 (N1MET35W)      1.14 (N1MHT25W)   01    2017/05/26
+  1.18      (N1MUR05W)  1.18 (N1MET33W)      1.12 (N1MHT23W)   01    2017/04/14
+  1.16      (N1MUR04W)  1.16 (N1MET31W)      1.11 (N1MHT22W)   01    2017/03/16
+  1.15      (N1MUR03W)  1.15 (N1MET30W)      1.10 (N1MHT21W)   01    2017/02/28
+  1.14      (N1MUR02W)  1.14 (N1MET29W)      1.08 (N1MHT19W)   01    2017/02/15
+  1.06      (N1MUR01W)  1.06 (N1MET21W)      1.04 (N1MHT15W)   01    2017/01/12
+
+  Note: Revision number (Rev.) is for administrative purpose of this README
+        document and is not related to software version. There is no need to
+        upgrade this software when the revision number changes.
+
+  To check the version of UEFI BIOS and Embedded Controller Program, refer to
+  the Determining which version is installed section.
+
+
+Summary of Changes
+
+  Where: <   >        Package version
+         UEFI:        UEFI BIOS version
+         ECP:         Embedded Controller Program version
+         [Important]  Important update
+         (New)        New function or enhancement
+         (Fix)        Correction to existing function
+<1.57>
+ UEFI: 1.57 / ECP: 1.22
+- [Important] Enhancement to address security vulnerability, CVE-2017-5715
+- [Important] Enhancement to address security vulnerability, CVE-2022-33894
+- [Important] Enhancement to address security vulnerability, CVE-2022-34301, CVE-2022-34302, CVE-2022-34303
+- (New) Updated the Diagnostics module to version 04.27.000.
+
+<1.56>
+ UEFI: 1.56 / ECP: 1.22
+- [Important] Update includes a security fix.
+- (New) Updated the Diagnostics module to version 04.26.000.
+
+<1.55>
+ UEFI: 1.55 / ECP: 1.22
+- [Important] Update includes a security fix.
+- (New) Updated the Diagnostics module to version 04.25.000.
+
+<1.54>
+ UEFI: 1.54 / ECP: 1.22
+- [Important] Enhancement to address security vulnerability, CVE-2022-21151, CVE-2022-0005.
+- (New) Updated the Diagnostics module to version 04.24.000.
+- (New) Updated the CPU microcode.
+- (New) Update MEBx.
+
+<1.53>
+ UEFI: 1.53 / ECP: 1.22
+- [Important] Update includes a security fix.
+- (New) Updated the CPU microcode.
+- (Fix) Fixed an issue where device firmware update via Windows Update failed
+        when OPAL management software is installed.
+
+<1.52>
+ UEFI: 1.52 / ECP: 1.22
+- [Important] Update includes a security fix.
+- (New) Updated the Diagnostics module to version 04.18.000.
+
+<1.51>
+ UEFI: 1.51 / ECP: 1.22
+- [Important] Update includes a security fix.
+
+<1.50>
+ UEFI: 1.50 / ECP: 1.20
+- [Important] CVE-2020-24511 , CVE-2020-24512.
+              (https://cve.mitre.org/cgi-bin/cvename.cgi?name=2020-24511)
+	      (https://cve.mitre.org/cgi-bin/cvename.cgi?name=2020-24512)
+- (New) Updated the CPU microcode.
+- (New) Updated the Diagnostics module to version 04.17.000.
+
+<1.49>
+ UEFI: 1.49 / ECP: 1.20
+- [Important] Update includes a security fix.
+- [Important] Addresses CVE-2020-8696 and CVE-2020-8698.
+             (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-8696)
+             (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-8698)
+- [Important] Addresses CVE-2020-0587, CVE-2020-0588, CVE-2020-0590, CVE-2020-0591,
+             CVE-2020-0592, and CVE-2020-0593.
+             (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-0587)
+             (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-0588)
+             (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-0590)
+             (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-0591)
+             (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-0592)
+             (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-0593)
+- (New) Updated the CPU microcode.
+- (New) Updated the Diagnostics module to version 04.15.000.
+
+<1.48>
+ UEFI: 1.48 / ECP: 1.20
+- [Important] Address CVE-2020-0548,
+              (https://cve.mitre.org//cgi-bin//cvename.cgi?name=CVE-2020-0548)
+- [Important] Address CVE-2020-0549,
+              (https://cve.mitre.org//cgi-bin//cvename.cgi?name=CVE-2020-0549)
+- [Important] Address CVE-2020-0543,
+              (https://cve.mitre.org//cgi-bin//cvename.cgi?name=CVE-2020-0543)
+
+<1.46>
+ UEFI: 1.46 / ECP: 1.20
+- [Important] Update includes a security fix.
+- (New)Updated the Diagnostics module to version 04.12.001.
+- (Fix) Fixed an issue where Force PXE boot by Intel AMT does not work.
+
+<1.45>
+ UEFI: 1.45 / ECP: 1.20
+- [Important] Update includes a security fix.
+
+<1.44>
+ UEFI: 1.44 / ECP: 1.20
+- [Important] Addresses CVE-2019-0185
+  (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-0185)
+   Refer to Lenovo's Security Advisory page for additional information about
+   LEN-27714 "Multi-vendor BIOS Security Vulnerabilities"
+  (https://support.lenovo.com/us/en/product_security/LEN-27714)
+- [Important] Addresses CVE-2019-14607
+  (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019- 14607)
+- [Important] Security fix addresses LEN-29406 ST Microelectronics TPM Firmware ECDSA
+  Signature Generation Vulnerability.
+  Refer to Lenovo's Security Advisory page for additional information.
+  (https://support.lenovo.com/us/en/solutions/LEN-29406)
+- (New)Supported BIOS password authentication before entering into MEBx.
+
+<1.43>
+ UEFI: 1.43 / ECP: 1.20
+- [Important]Update includes a security fix.
+- [Important]Addresses CVE-2019-0151
+  (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-0151)
+- [Important]Addresses CVE-2019-0152
+  (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-0152)
+- [Important]Addresses CVE-2019-0123
+  (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-0123)
+- [Important]Addresses CVE-2019-0124
+  (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-0124)
+- [Important]Addresses CVE-2019-0117
+  (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-0117)
+- [Important]Addresses CVE-2019-0184
+  (https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-0184)
+   Refer to Lenovo's Security Advisory page for additional information about
+   LEN-27714 "Multi-vendor BIOS Security Vulnerabilities"
+  (https://support.lenovo.com/us/en/product_security/LEN-27714)
+- (Fix) Fixed an issue where monitors attached to ThinkPad Docking Stations are
+   disconnected when battery charging is reached to 100%.
+
+<1.42>
+ UEFI: 1.42 / ECP: 1.19
+- (New) Support TPM firmware update.
+
+<1.41>
+ UEFI: 1.41 / ECP: 1.19
+- [Important] Update includes a security fix.
+
+<1.40>
+ UEFI: 1.40 / ECP: 1.19
+- [Important] Update includes a security fix.
+- (Fix) Fixed an issue where system might hang up at POST when some KVM device was connected.
+- (Fix) Fixed an issue where system might hang up after tried network boot from Hybrid Dock
+        in Legacy Boot Mode when the USB UEFI BIOS Support set as Disabled.
+
+<1.39>
+ UEFI: 1.39 / ECP: 1.19
+- [Important] Enhancement to address security vulnerability CVE-2018-12126,
+ (https://cve.mitre.org//cgi-bin//cvename.cgi?name=CVE-2018-12126)
+- [Important] Enhancement to address security vulnerability CVE-2018-12127,
+ (https://cve.mitre.org//cgi-bin//cvename.cgi?name=CVE-2018-12127)
+- [Important] Enhancement to address security vulnerability CVE-2018-12130,
+ (https://cve.mitre.org//cgi-bin//cvename.cgi?name=CVE-2018-12130)
+- [Important] Refer to Lenovo's Security Advisory page for additional information about
+  LEN-26696 "Microarchitectural Data Sampling (MDS) Side Channel Vulnerabilities"
+ (https://support.lenovo.com/us/en/product_security/LEN-26696).
+- (New) Updated the CPU microcode.
+- (New) Updated the Diagnostics module to version 04.08.000.
+- (Fix) Fixed an issue where the system may not detect Thunderbolt device after attach
+  dock during S3.
+- (Fix) Fixed an issue where system might automatically wake up right after shutdown.
+- (Fix) Fixed an issue where Thunderbolt 3 Dock Gen2/Thunderbolt 3 Workstation Dock
+  LAN device might not be recognized as boot device when system in legacy boot mode.
+
+<1.37>
+ UEFI: 1.37 / ECP: 1.19
+- [Important] Update includes a security fix.
+
+<1.36>
+ UEFI: 1.36 / ECP: 1.19
+- [Important] Security fix addresses LEN-25085 Intel Firmware Vulnerabilities. Refer
+              to Lenovo's Security Advisory page for additional information.
+              (https://support.lenovo.com/us/en/solutions/LEN-25085)
+- (New) Updated the CPU microcode.
+- (New) BootOrderLock was shown as Enable in WMI command if Device Guard was enabled.
+- (New) Updated the Diagnostics module to version 04.06.000.
+
+<1.35>
+ UEFI: 1.35 / ECP: 1.19
+-[Important] Update includes a security fix.
+-[Important] Added Hyper Threading enable/disable option to ThinkPad Setup for virtualized
+             system users in order to address LEN-24163 L1 Terminal Fault Side Channel
+             Vulnerabilities (CVE-2018-3646) Refer to LenovoÅfs Security Advisory page for
+             additional information.(https://support.lenovo.com/us/en/solutions/LEN-24163)
+- (Fix) Fixed an issue where the system may not unlock by TPM pin code.
+
+<1.34>
+ UEFI: 1.34 / ECP: 1.19
+- [Important] Update includes a security fix.
+- (New) Updated the Diagnostics module to version 04.00.001.
+- (Fix) Fixed an issue where BIOS POST might display the error message "Boot Manager
+  recover from an error."
+- (Fix) Fixed an issue where BIOS silent update might fail with system account.
+
+<1.33>
+ UEFI: 1.33 / ECP: 1.19
+-[Important] Security fix addresses LEN-22133 Speculative Execution Side Channel Variants 4
+             and 3a (CVE-2018-3639, CVE-2018-3640). Refer to LenovoÅfs Security Advisory page
+             for additional information. (https://support.lenovo.com/product_security/home)
+- (Fix) Fixed an issue where Ethernet is unstable when network boot was tried before Windows boot
+        in Legacy boot mode.
+- (Fix) Fixed an issue where Wireless LAN device is disabled at boot when "Disable new DMA devices
+        when this computer is locked" is enabled at Group Policy on Windows 10 Version 1703.
+
+<1.31>
+ UEFI: 1.31 / ECP: 1.19
+- [Important] Security fix addresses LEN-19568 Intel Active Management Technology MEBx Access Control Bypass.
+- (New) Supported Pre-Boot ACL option for Thunderbolt device on pre-boot environment
+        in ThinkPad Setup - Config - Thunderbolt 3.
+        (Note)
+         To use this feature, System need to update
+         Thunderbolt software to version 17.3.73.350 or higher and
+         Thunderbolt firmware to NVM 26 or higher.
+- (New) Updated the Diagnostics module to version 03.12.003.
+- (Fix) Fixed an issue where system may hang when Thunderbolt dock is unplugged in ThinkPad Setup.
+
+<1.30>
+ UEFI: 1.30 / ECP: 1.18
+- [Important] Enhancement to address CVE-2017-5715.
+
+<1.29>
+ UEFI: 1.29 / ECP: 1.18
+- (New) Updated the CPU microcode.
+- (Fix) Fixed a mismatch issue between the Intel(R) ME configuration and FPF fuse settings.
+
+<1.28>
+ UEFI: 1.28 / ECP: 1.18
+- (New) Updated the CPU microcode.
+- (New) Updated the Diagnostics module to version 03.12.002.
+- (New) Support switching TPM1.2 and 2.0 by utility.
+- (Fix) Fixed an issue where Bitlocker Network Unlock doesn't work under multi-subnet environment.
+
+<1.27>
+ UEFI: 1.27 / ECP: 1.18
+- (New) Updated the CPU microcode.
+- (Fix) Fix an issue where user cannot enter Bitlocker Pin code by using Bloomberg 4 keyboard.
+- (Fix) Fix an issue where system cannot boot with USB 3.0 Ethernet adapter or ThinkPad Docks
+        with USB Ethernet device.
+- (Fix) Fix an issue where Operating System cannot recognize custom ACPI Table.
+
+<1.26>
+ UEFI: 1.26 / ECP: 1.17
+- (Fix) Fixed an issue where fan might rotated with max speed due to not reading CPU
+        temperature correctly.
+- (Fix) Fixed an issue where PCI LAN might disappeared on boot menu after SCCM OS deployment.
+- (Fix) Fixed an issue where system might not boot to OS when attached an external monitor
+        and its USB3 devices.
+- (Fix) Fixed an issue where network boot might happened at reboot after resume from suspend
+         by Wake On LAN.
+
+<1.24>
+ UEFI: 1.24 / ECP: 1.17
+- (New) Support interface of TPM firmware update.
+- (New) Updated the Diagnostics module to version 03.11.001.
+- (New) Updated the CPU microcode.
+- (New) Updated Realtek UNDI driver and option rom.
+- (Fix) Improved timing to display POP up message when a supported PD device or AC adapter
+        is attached.
+
+<1.23>
+ UEFI: 1.23 / ECP: 1.16
+- [Important] Update includes a security fix.
+              (Note)
+              If the UEFI BIOS has been updated to version 1.23 or higher, it is no longer
+              able to roll back to the version before 1.23 for security improvement.
+- (New) Supported error message for WUFU power check failure.
+- (New) Updated the Diagnostics module to version 03.11.000.
+- (New) Enhanced Bottom Cover Tamper detection.
+- (Fix) Fixed an issue where 16bit application cannot run on Windows 7 32 bit command prompt.
+- (Fix) Fixed an issue where ethernet is unstable when network boot was tried before Windows boot.
+- (Fix) Fixed BitLocker recovery issue when PCR5 was enabled as platform validation profile.
+- (Fix) Fixed an issue where Windows 10 installation might be failed when Boot Order Lock is enabled.
+
+<1.22>
+ UEFI: 1.22 / ECP: 1.15
+- (New) Updated the CPU microcode.
+- (Fix) Fixed an issue where bottom cover tamper might not be detected without AC adapter.
+- (Fix) Fixed an issue where no boot device might be shown when Boot Order Lock is
+        enabled after Microsoft SCCM installation.
+- (Fix) Improved Trackpoint firmware update process.
+- (Fix) Fixed the problem of Remote Secure Erase.
+- (Fix) Fixed an issue where WQHD LCD panel might have flicker.
+
+<1.20>
+ UEFI: 1.20 / ECP: 1.14
+- [Important] Update includes a security fix.
+- (New) Updated the CPU microcode.
+- (New) Updated the Diagnostics module to version 03.10.001.
+- (New) Support interface of Trackpoint firmware update.
+
+<1.18>
+ UEFI: 1.18 / ECP: 1.12
+- (New) Updated the Diagnostics module to version 03.10.00.
+- (New) Improved Fan Control
+- (Fix) Fixed an issue where system might not detect USB-C AC adapter.
+- (Fix) Fixed an issue where network boot might fail in multi subnet environment
+        when network device is set as top boot priority order in BIOS Setup.
+
+<1.16>
+ UEFI: 1.16 / ECP: 1.11
+- (New) Added support of Windows 8.1 64-bit.
+- (New) Updated the CPU microcode.
+- (Fix) Fixed some issues with ThinkPad Thunderbolt 3 Dock or ThinkPad USB-C Dock.
+- (Fix) Fixed an issue where Windows 7 32 bit system might hang at resume from hibernation.
+
+<1.15>
+ UEFI: 1.15 / ECP: 1.10
+- (New) Added support for ThinkPad X1 Carbon (Type 20K3, 20K4).
+- (New) Added support of Windows 7.
+- (Fix) Fixed an issue to improve POST time.
+- (Fix) Fixed an issue where system may become hot during battery charge.
+- (Fix) Added improvement of Fan noise.
+
+<1.14>
+ UEFI: 1.14 / ECP: 1.08
+- [Important] Security fix addresses LEN-13640 Intel Direct Connect Interface Can Be Enabled
+              (Note)
+              If the UEFI BIOS has been updated to version 1.14 or higher,
+              it is no longer able to roll back to the version before 1.14
+              for security improvement.
+- (New) Updated the CPU microcode.
+- (New) Updated the Diagnostics module to version 03.08.00.
+- (New) Updated to display the device name of PCI LAN on ThinkPad Setup in place
+        of MAC address.
+- (New) Added interface for Thunderbolt 3 Firmware update.
+- (Fix) Fixed an issue where CPU temperature may not be read correctly.
+- (Fix) Fixed Thunderbolt 3 issues.
+- (Fix) Added the condition of Total Graphics memory increase to prevent PCI
+        resource error.
+- (Fix) Fixed an issue where noise may sound with the wake from sleep state
+        during listening music.
+
+<1.06>
+ UEFI: 1.06 / ECP: 1.04
+- (New) Initial release for ThinkPad X1 Carbon (Type 20HQ, 20HR).
+
+--------------------------------------------------------------------------------
+LIMITATIONS
+
+  Nothing.
+
+
+--------------------------------------------------------------------------------
+TRADEMARKS
+
+* Lenovo, ThinkPad and ThinkVantage are registered trademarks of Lenovo.
+
+* Intel and Thunderbolt are registered trademarks of Intel Corporation.
+* Microsoft, Internet Explorer and Windows are registered trademarks of
+  Microsoft Corporation.
+
+Other company, product, and service names may be registered trademarks,
+trademarks or service marks of others.

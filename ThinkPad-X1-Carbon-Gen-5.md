@@ -672,7 +672,7 @@ Enable OpenSSH daemon
 
 Generate a hashed password for ivan
 ```
-mkpasswd -m sha-512 > timpasswd
+mkpasswd > timpasswd
 ```
 
 Edit the users configuration
